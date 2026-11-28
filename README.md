@@ -41,6 +41,10 @@ flowchart TD
 - **Authenticated functions.** All three functions run with `verify_jwt = true`; the frontend calls them with `supabase.functions.invoke`, which sends the anon key as the Bearer token.
 - **Bounded requests.** Bodies over the limit get 413; questions are capped at 500 characters, CSV uploads at 5 MB / 50,000 rows / 100 columns, generated SQL at 10,000 characters. Upstream API errors are logged server-side and never returned to the client.
 
+## Local verification
+
+Without a Supabase project or API keys, `npm test` runs the shared SQL gate and a local ask journey end to end (mock Jev router, mock SQL drafting, a local data API): an unanswerable question is refused before any SQL is written, an answerable one produces a validated read-only `SELECT` with rows, and both records reload unchanged in a new process. Verified 2026-11-28 on Node v24: `npm test` (6/6), `npm run typecheck`, `npm run lint` and `npm run build` pass. The hosted Supabase path (migrations, edge functions, live TypeSafe/OpenAI calls) was not exercised here.
+
 ## Setup
 
 1. Create a Supabase project.
@@ -63,12 +67,6 @@ flowchart TD
 | `DAILY_CALL_LIMIT` | server secret (optional) | Daily per-function call cap, default 200 |
 
 `.env.example` lists only the two Vite variables.
-
-## Screenshots
-
-![App overview](docs/screenshots/overview.png)
-
-![Jev panel](docs/screenshots/jev-panel.png)
 
 ## Design decisions
 

@@ -8,12 +8,6 @@ import { HttpError, json, readJsonBody, serve, UpstreamError } from "../_shared/
 import { parseQuestion, parseSchema, type SchemaTable } from "../_shared/schema.ts";
 import { paidFetch } from "../_shared/usage.ts";
 
-interface ChartSpec {
-  type: "bar" | "line" | "pie" | "table";
-  x?: string;
-  y?: string | string[];
-}
-
 const DEFAULT_BASE_URL = "https://api.openai.com/v1";
 const DEFAULT_MODEL = "gpt-4o-mini";
 const OPENAI = { counter: "llm", name: "LLM" };
