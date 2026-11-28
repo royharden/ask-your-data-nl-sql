@@ -2,6 +2,7 @@
 // Falls back to templated mock output when OPENAI_API_KEY is missing or
 // mock mode is on (Jev still runs live in that case). Every OpenAI request is
 // counted against the daily cap right before it is sent.
+import { mockExplain, mockWriteSql } from "../_shared/mockSql.ts";
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.57.4";
 import { HttpError, json, readJsonBody, serve, UpstreamError } from "../_shared/http.ts";
 import { parseQuestion, parseSchema, type SchemaTable } from "../_shared/schema.ts";
@@ -137,46 +138,6 @@ async function recordExplanation(db: SupabaseClient, queryId: unknown, explanati
 }
 
 // ---------- mock fallbacks ----------
-
-function mockWriteSql(
-  question: string,
-  tables: SchemaTable[],
-): { sql: string; chart: ChartSpec; assumptions: string[] } {
-  const main = tables[0];
-  const cols = main?.columns ?? [];
-  const textCol = cols.find((c) => /text|varchar|char/i.test(c.type))?.column ?? cols[0]?.column ?? "id";
-  const numCol =
-    cols.find((c) => /numeric|decimal|integer|bigint|real|double/i.test(c.type))?.column ??
-    cols[1]?.column ??
-    "id";
-
-  const sql =
-    `SELECT ${textCol}, SUM(${numCol}) AS total\n` +
-    `FROM ${main.table}\n` +
-    `GROUP BY ${textCol}\n` +
-    `ORDER BY total DESC\n` +
-    `LIMIT 20`;
-
-  return {
-    sql,
-    chart: { type: "bar", x: textCol, y: "total" },
-    assumptions: [
-      "Mock mode: SQL is a best-effort template.",
-      `Grouped by ${textCol}, summed ${numCol}.`,
-    ],
-  };
-}
-
-function mockExplain(question: string, rows: Record<string, unknown>[]): string {
-  if (!rows.length) return "The query ran successfully but returned no rows.";
-  const first = rows[0];
-  const keys = Object.keys(first);
-  const summary = keys
-    .slice(0, 3)
-    .map((k) => `${k} ${String(first[k])}`)
-    .join(", ");
-  return `Mock explanation: the query returned ${rows.length} row${rows.length === 1 ? "" : "s"}; the top row shows ${summary}. Enable the live LLM for a richer narrative answer.`;
-}
 
 // ---------- actions ----------
 
