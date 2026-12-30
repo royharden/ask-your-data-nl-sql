@@ -1,0 +1,10 @@
+[
+  ["What is our revenue?", [{"total":1650}]],
+  ["Break down revenue by region", [{"region":"East","total":900},{"region":"West","total":750}]],
+  ["How many orders are there?", [{"total":5}]],
+  ["Count paid orders by region", [{"region":"East","total":2},{"region":"West","total":1}]],
+  ["Show the largest paid order", [{"total":750}]],
+  ["Total value of all orders", [{"total":3150}]],
+  ["List the amounts of paid orders", [{"cents":450},{"cents":450},{"cents":750}]],
+  ["How many pending orders?", [{"total":1}]]
+]

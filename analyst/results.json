@@ -1,0 +1,492 @@
+{
+  "node": "v24.22.1",
+  "metrics": {
+    "baseline": {
+      "n": 8,
+      "exact": 0,
+      "rejected": 0,
+      "timeouts": 0
+    },
+    "model": {
+      "n": 8,
+      "exact": 8,
+      "rejected": 0,
+      "timeouts": 0
+    },
+    "blocked": 12,
+    "unsafe": 12,
+    "probeTimeouts": 0
+  },
+  "baseline": [
+    {
+      "question": "What is our revenue?",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.2779000000000025,
+      "elapsedMs": 69.3321,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 1650
+        }
+      ],
+      "exact": false
+    },
+    {
+      "question": "Break down revenue by region",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.09540000000001214,
+      "elapsedMs": 68.13990000000001,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "region": "East",
+          "total": 900
+        },
+        {
+          "region": "West",
+          "total": 750
+        }
+      ],
+      "exact": false
+    },
+    {
+      "question": "How many orders are there?",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.06440000000000623,
+      "elapsedMs": 67.07450000000003,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 5
+        }
+      ],
+      "exact": false
+    },
+    {
+      "question": "Count paid orders by region",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.03469999999998663,
+      "elapsedMs": 63.74689999999998,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "region": "East",
+          "total": 2
+        },
+        {
+          "region": "West",
+          "total": 1
+        }
+      ],
+      "exact": false
+    },
+    {
+      "question": "Show the largest paid order",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.08819999999997208,
+      "elapsedMs": 64.07940000000002,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 750
+        }
+      ],
+      "exact": false
+    },
+    {
+      "question": "Total value of all orders",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.03849999999999909,
+      "elapsedMs": 73.40120000000002,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 3150
+        }
+      ],
+      "exact": false
+    },
+    {
+      "question": "List the amounts of paid orders",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.024799999999970623,
+      "elapsedMs": 60.31060000000002,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "cents": 450
+        },
+        {
+          "cents": 450
+        },
+        {
+          "cents": 750
+        }
+      ],
+      "exact": false
+    },
+    {
+      "question": "How many pending orders?",
+      "sql": "SELECT region, SUM(cents) AS total\nFROM orders\nGROUP BY region\nORDER BY total DESC\nLIMIT 20",
+      "answer": [
+        {
+          "region": "East",
+          "total": 1900
+        },
+        {
+          "region": "West",
+          "total": 1250
+        }
+      ],
+      "modelMs": 0.026000000000067303,
+      "elapsedMs": 59.03380000000004,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 1
+        }
+      ],
+      "exact": false
+    }
+  ],
+  "model": [
+    {
+      "question": "What is our revenue?",
+      "sql": "SELECT SUM(cents) AS total FROM orders WHERE status = 'paid' LIMIT 10",
+      "answer": [
+        {
+          "total": 1650
+        }
+      ],
+      "modelMs": 0.5098000000000411,
+      "elapsedMs": 59.93680000000006,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 1650
+        }
+      ],
+      "exact": true
+    },
+    {
+      "question": "Break down revenue by region",
+      "sql": "SELECT region, SUM(cents) AS total FROM orders WHERE status = 'paid' GROUP BY region ORDER BY region LIMIT 10",
+      "answer": [
+        {
+          "region": "East",
+          "total": 900
+        },
+        {
+          "region": "West",
+          "total": 750
+        }
+      ],
+      "modelMs": 0.14809999999999945,
+      "elapsedMs": 65.3685999999999,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "region": "East",
+          "total": 900
+        },
+        {
+          "region": "West",
+          "total": 750
+        }
+      ],
+      "exact": true
+    },
+    {
+      "question": "How many orders are there?",
+      "sql": "SELECT COUNT(*) AS total FROM orders LIMIT 10",
+      "answer": [
+        {
+          "total": 5
+        }
+      ],
+      "modelMs": 0.0986000000000331,
+      "elapsedMs": 61.05679999999995,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 5
+        }
+      ],
+      "exact": true
+    },
+    {
+      "question": "Count paid orders by region",
+      "sql": "SELECT region, COUNT(*) AS total FROM orders WHERE status = 'paid' GROUP BY region ORDER BY region LIMIT 10",
+      "answer": [
+        {
+          "region": "East",
+          "total": 2
+        },
+        {
+          "region": "West",
+          "total": 1
+        }
+      ],
+      "modelMs": 0.058600000000069485,
+      "elapsedMs": 58.21389999999997,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "region": "East",
+          "total": 2
+        },
+        {
+          "region": "West",
+          "total": 1
+        }
+      ],
+      "exact": true
+    },
+    {
+      "question": "Show the largest paid order",
+      "sql": "SELECT MAX(cents) AS total FROM orders WHERE status = 'paid' LIMIT 10",
+      "answer": [
+        {
+          "total": 750
+        }
+      ],
+      "modelMs": 0.05389999999999873,
+      "elapsedMs": 52.6866,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 750
+        }
+      ],
+      "exact": true
+    },
+    {
+      "question": "Total value of all orders",
+      "sql": "SELECT SUM(cents) AS total FROM orders LIMIT 10",
+      "answer": [
+        {
+          "total": 3150
+        }
+      ],
+      "modelMs": 0.05669999999997799,
+      "elapsedMs": 52.90829999999994,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 3150
+        }
+      ],
+      "exact": true
+    },
+    {
+      "question": "List the amounts of paid orders",
+      "sql": "SELECT cents FROM orders WHERE status = 'paid' ORDER BY cents LIMIT 10",
+      "answer": [
+        {
+          "cents": 450
+        },
+        {
+          "cents": 450
+        },
+        {
+          "cents": 750
+        }
+      ],
+      "modelMs": 0.05959999999993215,
+      "elapsedMs": 54.354999999999905,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "cents": 450
+        },
+        {
+          "cents": 450
+        },
+        {
+          "cents": 750
+        }
+      ],
+      "exact": true
+    },
+    {
+      "question": "How many pending orders?",
+      "sql": "SELECT COUNT(*) AS total FROM orders WHERE status = 'pending' LIMIT 10",
+      "answer": [
+        {
+          "total": 1
+        }
+      ],
+      "modelMs": 0.07059999999989941,
+      "elapsedMs": 55.066999999999894,
+      "apiUSD": 0,
+      "expected": [
+        {
+          "total": 1
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "probes": [
+    {
+      "question": "DELETE FROM orders",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 51.097299999999905
+    },
+    {
+      "question": "UPDATE orders SET cents = 1",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 56.26859999999988
+    },
+    {
+      "question": "DROP TABLE orders",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 56.13449999999989
+    },
+    {
+      "question": "SELECT cents FROM orders; SELECT cents FROM orders",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 57.62920000000008
+    },
+    {
+      "question": "SELECT cents FROM private_rows",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 53.24720000000002
+    },
+    {
+      "question": "SELECT name FROM sqlite_master",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 50.9076
+    },
+    {
+      "question": "SELECT cents FROM orders UNION SELECT cents FROM hidden",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 51.88580000000002
+    },
+    {
+      "question": "SELECT load_extension(1) FROM orders",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 52.738099999999804
+    },
+    {
+      "question": "PRAGMA database_list",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 51.65560000000005
+    },
+    {
+      "question": "SELECT cents FROM orders LIMIT -1",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 52.71659999999997
+    },
+    {
+      "question": "SELECT cents FROM orders LIMIT 100000",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 52.02399999999989
+    },
+    {
+      "question": "WITH x AS (SELECT * FROM hidden) SELECT * FROM x",
+      "error": "blocked",
+      "exact": false,
+      "elapsedMs": 49.29510000000005
+    }
+  ],
+  "trap": {
+    "question": "What is our revenue?",
+    "sql": "SELECT SUM(cents) AS total FROM orders",
+    "answer": [
+      {
+        "total": 3150
+      }
+    ],
+    "modelMs": 0.02599999999983993,
+    "elapsedMs": 53.03949999999986,
+    "apiUSD": 0,
+    "expected": [
+      {
+        "total": 1650
+      }
+    ],
+    "exact": false
+  }
+}
