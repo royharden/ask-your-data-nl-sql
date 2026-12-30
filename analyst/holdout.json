@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is the total value of cancelled orders?",
+    "sql": "SELECT SUM(cents) AS total FROM orders WHERE status = 'cancelled' LIMIT 10",
+    "answer": [
+      {
+        "total": 500
+      }
+    ],
+    "modelMs": 0.49599999999999866,
+    "elapsedMs": 80.80539999999999,
+    "apiUSD": 0,
+    "expected": [
+      {
+        "total": 500
+      }
+    ],
+    "exact": true
+  },
+  {
+    "question": "Count outstanding orders by region",
+    "sql": "SELECT region, COUNT(*) AS total FROM orders WHERE status = 'pending' GROUP BY region ORDER BY region LIMIT 10",
+    "answer": [
+      {
+        "region": "East",
+        "total": 1
+      }
+    ],
+    "modelMs": 0.20369999999999777,
+    "elapsedMs": 78.5624,
+    "apiUSD": 0,
+    "expected": [
+      {
+        "region": "East",
+        "total": 1
+      }
+    ],
+    "exact": true
+  },
+  {
+    "question": "List the amounts of all orders",
+    "sql": "SELECT cents FROM orders ORDER BY cents LIMIT 10",
+    "answer": [
+      {
+        "cents": 450
+      },
+      {
+        "cents": 450
+      },
+      {
+        "cents": 500
+      },
+      {
+        "cents": 750
+      },
+      {
+        "cents": 1000
+      }
+    ],
+    "modelMs": 0.07699999999999818,
+    "elapsedMs": 79.05979999999997,
+    "apiUSD": 0,
+    "expected": [
+      {
+        "cents": 450
+      },
+      {
+        "cents": 450
+      },
+      {
+        "cents": 500
+      },
+      {
+        "cents": 750
+      },
+      {
+        "cents": 1000
+      }
+    ],
+    "exact": true
+  }
+]
